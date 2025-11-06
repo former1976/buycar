@@ -1,0 +1,33 @@
+[
+    {
+        "bilNavn": "Hyundai Ioniq",
+        "drivmiddelType": "benzin",
+        "forbrug": "18",
+        "gaeld": "58000",
+        "maanedligYdelse": "2500",
+        "salgsvaerdi": "74000",
+        "forsikring": "6000",
+        "vaegtafgift": "840",
+        "vaerksted": "3000",
+        "savedDate": "2025-10-01T21:09:20.842Z",
+        "type": "current"
+    },
+    {
+        "bilNavn": "Tesla",
+        "koebsPris": "364000",
+        "drivmiddelType": "el",
+        "forbrug": "15",
+        "forsikring": "10000",
+        "vaegtafgift": "840",
+        "vaerksted": "500",
+        "ekstraUdstyr": "0",
+        "laanType": "nykredit",
+        "laanRente": "2.99",
+        "aaop": "2.99",
+        "udbetaling": "72800",
+        "laanePeriode": "8",
+        "vurdering": "5",
+        "savedDate": "2025-10-05T15:17:53.785Z",
+        "type": "car"
+    }
+]

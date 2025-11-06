@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bil Sammenligning & Økonomi Beregner</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: #e3f2fd;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 2.5em;
+      }
+
+      .settings-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border: 2px solid #667eea;
+      }
+
+      .settings-section h2 {
+        color: #667eea;
+        margin-bottom: 15px;
+      }
+
+      .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #555;
+        font-size: 0.9em;
+      }
+
+      input,
+      select {
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .cars-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .car-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .car-card h3 {
+        color: #764ba2;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        text-align: center;
+      }
+
+      .car-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .result-section {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 20px;
+      }
+
+      .result-section h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .result-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .result-item strong {
+        display: block;
+        color: #555;
+        margin-bottom: 5px;
+        font-size: 0.9em;
+      }
+
+      .result-item span {
+        font-size: 1.3em;
+        color: #764ba2;
+        font-weight: bold;
+      }
+
+      .total-cost {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .total-cost h4 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .total-cost .amount {
+        font-size: 2em;
+        color: #764ba2;
+        font-weight: bold;
+      }
+
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: transform 0.2s;
+        width: 100%;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .comparison-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: #fff3cd;
+        border-radius: 15px;
+        border: 2px solid #ffc107;
+      }
+
+      .comparison-section h2 {
+        color: #856404;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .winner {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        border: 3px solid #28a745;
+      }
+
+      .save-load-section {
+        background: #e7f3ff;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border: 2px solid #2196f3;
+      }
+
+      .save-load-section h2 {
+        color: #1976d2;
+        margin-bottom: 15px;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .small-button {
+        flex: 1;
+        min-width: 150px;
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        padding: 12px 20px;
+        margin-top: 0;
+      }
+
+      .small-button.delete {
+        background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+      }
+
+      .small-button.success {
+        background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+      }
+
+      .saved-cars-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .saved-car-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .saved-car-item:hover {
+        border-color: #2196f3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .saved-car-item strong {
+        color: #1976d2;
+        font-size: 1.1em;
+      }
+
+      .saved-car-item small {
+        color: #666;
+      }
+
+      .saved-car-item .delete-btn {
+        background: #f44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      .saved-car-item .delete-btn:hover {
+        background: #c62828;
+      }
+
+      .loan-presets {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .preset-button {
+        padding: 8px 15px;
+        background: #fff;
+        border: 2px solid #2196f3;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 0.9em;
+      }
+
+      .preset-button:hover {
+        background: #2196f3;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .cars-section,
+        .comparison-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 1.8em;
+        }
+
+        .button-group {
+          flex-direction: column;
+        }
+
+        .small-button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚗 Bil Sammenligning & Økonomi Beregner</h1>
+
+      <!-- Gem og indlæs biler -->
+      <div class="save-load-section">
+        <h2>💾 Gem & Indlæs Biler</h2>
+        <div class="button-group">
+          <button class="small-button success" onclick="gemBil('car1')">
+            💾 Gem Bil 1
+          </button>
+          <button class="small-button success" onclick="gemBil('car2')">
+            💾 Gem Bil 2
+          </button>
+          <button class="small-button success" onclick="gemNuvaerendeBil()">
+            💾 Gem Nuværende Bil
+          </button>
+          <button class="small-button" onclick="visGemteBiler()">
+            📂 Vis Gemte Biler
+          </button>
+        </div>
+        <div class="button-group" style="margin-top: 10px">
+          <button class="small-button" onclick="downloadJSON()">
+            ⬇️ Download til fil
+          </button>
+          <button
+            class="small-button"
+            onclick="document.getElementById('fileInput').click()"
+          >
+            ⬆️ Upload fra fil
+          </button>
+          <input
+            type="file"
+            id="fileInput"
+            accept=".json"
+            style="display: none"
+            onchange="uploadJSON(event)"
+          />
+        </div>
+        <div
+          id="savedCarsList"
+          class="saved-cars-list"
+          style="display: none"
+        ></div>
+      </div>
+
+      <!-- Indstillinger -->
+      <div class="settings-section">
+        <h2>⚙️ Generelle Indstillinger</h2>
+        <div class="settings-grid">
+          <div class="input-group">
+            <label>Benzin pris (kr/liter):</label>
+            <input type="number" id="benzinPris" value="14.50" step="0.1" />
+          </div>
+          <div class="input-group">
+            <label>El pris (kr/kWh):</label>
+            <input type="number" id="elPris" value="2.50" step="0.1" />
+          </div>
+          <div class="input-group">
+            <label>Årlig kørsel (km):</label>
+            <input type="number" id="aarligKoersel" value="15000" />
+          </div>
+          <div class="input-group">
+            <label>Beregningsperiode (år):</label>
+            <input type="number" id="beregningAar" value="5" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Nuværende bil -->
+      <div
+        class="car-card"
+        id="currentCar"
+        style="
+          max-width: 100%;
+          background: linear-gradient(135deg, #fff9e6 0%, #ffe0b2 100%);
+        "
+      >
+        <h2 style="color: #e65100; text-align: center; margin-bottom: 20px">
+          🚗 Min Nuværende Bil
+        </h2>
+        <div
+          class="car-inputs"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+          "
+        >
+          <div class="input-group">
+            <label>Bil navn:</label>
+            <input
+              type="text"
+              id="currentBilNavn"
+              placeholder="F.eks. Min Ford Focus"
+            />
+          </div>
+          <div class="input-group">
+            <label>Drivmiddel type:</label>
+            <select
+              id="currentDrivmiddelType"
+              onchange="opdaterCurrentForbrugsFelter()"
+            >
+              <option value="benzin">Benzin</option>
+              <option value="diesel">Diesel</option>
+              <option value="el">El</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="input-group current-forbrug-normal">
+            <label>Forbrug (km/l):</label>
+            <input type="number" id="currentForbrug" value="15" step="0.1" />
+          </div>
+          <div class="input-group current-forbrug-el" style="display: none">
+            <label>Forbrug (kWh/100km):</label>
+            <input type="number" id="currentForbrug" value="15" step="0.1" />
+            <small style="color: #666; font-size: 0.85em; margin-top: 3px"
+              >F.eks. 15 kWh/100km</small
+            >
+          </div>
+          <div class="input-group">
+            <label>Restgæld på lån (kr):</label>
+            <input type="number" id="currentGaeld" value="0" />
+          </div>
+          <div class="input-group">
+            <label>Månedlig låneydelse (kr):</label>
+            <input type="number" id="currentMaanedligYdelse" value="0" />
+          </div>
+          <div class="input-group">
+            <label>Salgsværdi (kr):</label>
+            <input type="number" id="currentSalg" value="0" />
+          </div>
+          <div class="input-group">
+            <label>Årlig forsikring (kr):</label>
+            <input type="number" id="currentForsikring" value="5000" />
+          </div>
+          <div class="input-group">
+            <label>Vægtafgift (kr/år):</label>
+            <input type="number" id="currentVaegtafgift" value="3000" />
+          </div>
+          <div class="input-group">
+            <label>Værksted/service årligt (kr):</label>
+            <input type="number" id="currentVaerksted" value="3000" />
+          </div>
+        </div>
+        <div class="result-section" style="margin-top: 20px">
+          <h3>Nuværende udgifter</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <strong>Brændstof/år:</strong>
+              <span id="currentAarligBraendstof">0 kr</span>
+            </div>
+            <div class="result-item">
+              <strong>Total/år:</strong>
+              <span id="currentAarligTotal">0 kr</span>
+            </div>
+            <div class="result-item">
+              <strong>Total/måned:</strong>
+              <span id="currentMaanedligTotal">0 kr</span>
+            </div>
+          </div>
+          <div class="total-cost">
+            <h4>Total omkostning over periode:</h4>
+            <div class="amount" id="currentTotalOmkostning">0 kr</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bil sammenligninger -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin: 30px 0 15px 0;
+        "
+      >
+        <h2 style="color: #667eea; margin: 0">🆚 Sammenlign Biler</h2>
+        <button
+          class="small-button success"
+          onclick="tilfoejBil()"
+          style="width: auto; margin: 0"
+        >
+          ➕ Tilføj Bil
+        </button>
+      </div>
+      <div class="cars-section" id="carsContainer">
+        <!-- Biler tilføjes dynamisk -->
+      </div>
+
+      <button onclick="beregnAlt()">🔄 Beregn & Sammenlign</button>
+
+      <!-- Sammenligning -->
+      <div class="comparison-section" id="comparison" style="display: none">
+        <h2>📊 Direkte Sammenligning</h2>
+        <div class="comparison-grid" id="comparisonGrid"></div>
+      </div>
+    </div>
+
+    <script>
+      // ===== GLOBALE VARIABLER =====
+      let carCounter = 0;
+      const activeCars = new Set();
+
+      // ===== DYNAMISK BIL OPRETTELSE =====
+
+      function opretBilCard(carId) {
+        const card = document.createElement("div");
+        card.className = "car-card";
+        card.id = carId;
+        card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Bil ${carId.replace("car", "")}</h3>
+                    <button class="delete-btn" onclick="fjernBil('${carId}')" style="margin: 0;">✕ Fjern</button>
+                </div>
+                <div class="car-inputs">
+                    <div class="input-group">
+                        <label>Bil navn:</label>
+                        <input type="text" class="bilNavn" placeholder="F.eks. Toyota RAV4">
+                    </div>
+                    <div class="input-group">
+                        <label>Købspris (kr):</label>
+                        <input type="number" class="koebsPris" value="0" oninput="beregnAnbefaletUdbetaling(this)">
+                    </div>
+                    <div class="input-group">
+                        <label>Drivmiddel type:</label>
+                        <select class="drivmiddelType" onchange="opdaterForbrugsFelter(this)">
+                            <option value="benzin">Benzin</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="el">El</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="input-group forbrug-normal">
+                        <label>Forbrug (km/l):</label>
+                        <input type="number" class="forbrug" value="15" step="0.1">
+                    </div>
+                    <div class="input-group forbrug-el" style="display:none;">
+                        <label>Forbrug (kWh/100km):</label>
+                        <input type="number" class="forbrug" value="15" step="0.1">
+                        <small style="color: #666; font-size: 0.85em; margin-top: 3px;">F.eks. 15 kWh/100km</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Årlig forsikring (kr):</label>
+                        <input type="number" class="forsikring" value="5000">
+                    </div>
+                    <div class="input-group">
+                        <label>Vægtafgift (kr/år):</label>
+                        <input type="number" class="vaegtafgift" value="3000">
+                    </div>
+                    <div class="input-group">
+                        <label>Værksted/service årligt (kr):</label>
+                        <input type="number" class="vaerksted" value="3000">
+                    </div>
+                    <div class="input-group">
+                        <label>Ekstra udstyr (kr):</label>
+                        <input type="number" class="ekstraUdstyr" value="0" oninput="opdaterAnbefaletUdbetaling(this)">
+                    </div>
+                    <div class="input-group">
+                        <label>Lånetype:</label>
+                        <select class="laanType" onchange="opdaterLaanRente(this)">
+                            <option value="custom">Tilpasset</option>
+                            <option value="nykredit">Nykredit (2.99%)</option>
+                            <option value="laanogspar">Lån&Spar (3.2%)</option>
+                            <option value="tesla">Tesla (3.35%)</option>
+                            <option value="variabel">Variabel (4.00%)</option>
+                            <option value="danske">Danske Bank (5.75%)</option>
+                            <option value="jyske">Jyske Bank (5.9%)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Lån rente (%):</label>
+                        <input type="number" class="laanRente" value="5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>ÅOP (%):</label>
+                        <input type="number" class="aaop" value="5" step="0.1">
+                        <small style="color: #666; font-size: 0.85em; margin-top: 3px;">Årlige omkostninger i procent</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Anbefalet udbetaling (20%):</label>
+                        <input type="number" class="anbefaletUdbetaling" value="0" readonly style="background: #f0f0f0;">
+                        <small style="color: #666; font-size: 0.85em; margin-top: 3px;">Beregnes automatisk</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Friværdi fra nuværende bil (kr):</label>
+                        <input type="number" class="frivaerdi" value="0" readonly style="background: #e8f5e9;">
+                        <small style="color: #2e7d32; font-size: 0.85em; margin-top: 3px;">Salgsværdi - gæld</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Manglende udbetaling (kr):</label>
+                        <input type="number" class="manglendeUdbetaling" value="0" readonly style="background: #fff3e0;">
+                        <small style="color: #e65100; font-size: 0.85em; margin-top: 3px;">Det du skal bruge kontant</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Din udbetaling (kr):</label>
+                        <input type="number" class="udbetaling" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Låneperiode (år):</label>
+                        <input type="number" class="laanePeriode" value="5">
+                    </div>
+                    <div class="input-group">
+                        <label>Vurdering (1-10):</label>
+                        <input type="number" class="vurdering" value="5" min="1" max="10">
+                    </div>
+                    <button class="small-button success" onclick="gemBil('${carId}')" style="width: 100%; margin-top: 10px;">💾 Gem denne bil</button>
+                </div>
+                <div class="result-section">
+                    <h3>Økonomisk oversigt</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <strong>Lånebeløb:</strong>
+                            <span class="laaneBeloeb">0 kr</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Månedlig låneydelse:</strong>
+                            <span class="maanedligYdelse">0 kr</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Brændstof/år:</strong>
+                            <span class="aarligBraendstof">0 kr</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Forsikring + afgift/år:</strong>
+                            <span class="aarligeFaste">0 kr</span>
+                        </div>
+                        <div class="result-item" style="background: #e3f2fd; border: 2px solid #2196F3;">
+                            <strong>Total/måned (inkl. alt):</strong>
+                            <span class="maanedligTotal" style="color: #1976D2;">0 kr</span>
+                        </div>
+                        <div class="result-item">
+                            <strong>Total/år:</strong>
+                            <span class="aarligTotal">0 kr</span>
+                        </div>
+                    </div>
+                    <div class="total-cost">
+                        <h4>Total omkostning over periode:</h4>
+                        <div class="amount totalOmkostning">0 kr</div>
+                    </div>
+                </div>
+            `;
+        return card;
+      }
+
+      function tilfoejBil() {
+        carCounter++;
+        const carId = "car" + carCounter;
+        activeCars.add(carId);
+
+        const container = document.getElementById("carsContainer");
+        const card = opretBilCard(carId);
+        container.appendChild(card);
+
+        beregnAlt();
+      }
+
+      function fjernBil(carId) {
+        if (activeCars.size <= 1) {
+          alert("Du skal have mindst én bil til sammenligning");
+          return;
+        }
+
+        if (confirm("Er du sikker på at du vil fjerne denne bil?")) {
+          activeCars.delete(carId);
+          document.getElementById(carId).remove();
+          beregnAlt();
+        }
+      }
+
+      // Opret 2 biler som standard ved opstart
+      window.addEventListener("DOMContentLoaded", function () {
+        tilfoejBil();
+        tilfoejBil();
+      });
+
+      // ===== BEREGNINGS FUNKTIONER =====
+
+      function beregnLaan(laaneBeloeb, renteAarlig, periodeAar) {
+        if (laaneBeloeb <= 0 || periodeAar <= 0) return 0;
+
+        const renteMaaned = renteAarlig / 100 / 12;
+        const antalMaaneder = periodeAar * 12;
+
+        if (renteMaaned === 0) return laaneBeloeb / antalMaaneder;
+
+        const maanedligYdelse =
+          (laaneBeloeb *
+            (renteMaaned * Math.pow(1 + renteMaaned, antalMaaneder))) /
+          (Math.pow(1 + renteMaaned, antalMaaneder) - 1);
+
+        return maanedligYdelse;
+      }
+
+      function beregnBraendstof(
+        drivmiddelType,
+        forbrug,
+        aarligKm,
+        benzinPris,
+        elPris
+      ) {
+        if (drivmiddelType === "el") {
+          return (aarligKm / 100) * forbrug * elPris;
+        } else if (drivmiddelType === "hybrid") {
+          const elForbrug = (aarligKm / 100) * (forbrug * 0.5) * elPris;
+          const benzinForbrug = (aarligKm / forbrug) * benzinPris * 0.5;
+          return elForbrug + benzinForbrug;
+        } else {
+          return (aarligKm / forbrug) * benzinPris;
+        }
+      }
+
+      // ===== UDBETALING FUNKTIONER =====
+
+      function beregnAnbefaletUdbetaling(inputElement) {
+        const card = inputElement.closest(".car-card");
+        const koebsPris =
+          parseFloat(card.querySelector(".koebsPris").value) || 0;
+        const ekstraUdstyr =
+          parseFloat(card.querySelector(".ekstraUdstyr").value) || 0;
+        const totalPris = koebsPris + ekstraUdstyr;
+
+        // Beregn 20% af total pris
+        const anbefaletUdbetaling = totalPris * 0.2;
+        card.querySelector(".anbefaletUdbetaling").value =
+          Math.round(anbefaletUdbetaling);
+
+        // Opdater udbetaling hvis den er 0
+        const udbetalingInput = card.querySelector(".udbetaling");
+        if (
+          parseFloat(udbetalingInput.value) === 0 &&
+          anbefaletUdbetaling > 0
+        ) {
+          udbetalingInput.value = Math.round(anbefaletUdbetaling);
+        }
+
+        beregnAlt();
+      }
+
+      function opdaterAnbefaletUdbetaling(inputElement) {
+        beregnAnbefaletUdbetaling(inputElement);
+      }
+
+      // ===== EL-BIL FUNKTIONER =====
+
+      function beregnElForbrugFraWLTP(inputElement) {
+        const card = inputElement.closest(".car-card");
+        const batteriKapacitet = parseFloat(
+          card.querySelector(".batteriKapacitet").value
+        );
+        const wltpRaekkevidde = parseFloat(
+          card.querySelector(".wltpRaekkevidde").value
+        );
+
+        // Beregn kWh/100km baseret på batterkapacitet og WLTP rækkevidde
+        // Formel: (batterkapacitet × 100) / WLTP rækkevidde
+        if (wltpRaekkevidde <= 0 || batteriKapacitet <= 0) {
+          card.querySelector(".forbrug").value = 15;
+          return;
+        }
+
+        const forbrugBeregnet = (batteriKapacitet * 100) / wltpRaekkevidde;
+        card.querySelector(".forbrug").value = forbrugBeregnet.toFixed(1);
+        beregnAlt();
+      }
+
+      function beregnCurrentElForbrugFraWLTP() {
+        const batteriKapacitet = parseFloat(
+          document.getElementById("currentBatteriKapacitet").value
+        );
+        const wltpRaekkevidde = parseFloat(
+          document.getElementById("currentWltpRaekkevidde").value
+        );
+
+        // Beregn kWh/100km baseret på batterkapacitet og WLTP rækkevidde
+        if (wltpRaekkevidde <= 0 || batteriKapacitet <= 0) {
+          document.getElementById("currentForbrug").value = 15;
+          return;
+        }
+
+        const forbrugBeregnet = (batteriKapacitet * 100) / wltpRaekkevidde;
+        document.getElementById("currentForbrug").value =
+          forbrugBeregnet.toFixed(1);
+        beregnAlt();
+      }
+
+      function opdaterForbrugsFelter(selectElement) {
+        const card = selectElement.closest(".car-card");
+        const drivmiddelType = selectElement.value;
+
+        const normalFields = card.querySelectorAll(".forbrug-normal");
+        const elFields = card.querySelectorAll(".forbrug-el");
+
+        if (drivmiddelType === "el") {
+          normalFields.forEach((field) => (field.style.display = "none"));
+          elFields.forEach((field) => (field.style.display = "flex"));
+        } else {
+          normalFields.forEach((field) => (field.style.display = "flex"));
+          elFields.forEach((field) => (field.style.display = "none"));
+        }
+
+        beregnAlt();
+      }
+
+      function opdaterCurrentForbrugsFelter() {
+        const drivmiddelType = document.getElementById(
+          "currentDrivmiddelType"
+        ).value;
+
+        const normalFields = document.querySelectorAll(
+          ".current-forbrug-normal"
+        );
+        const elFields = document.querySelectorAll(".current-forbrug-el");
+
+        if (drivmiddelType === "el") {
+          normalFields.forEach((field) => (field.style.display = "none"));
+          elFields.forEach((field) => (field.style.display = "flex"));
+        } else {
+          normalFields.forEach((field) => (field.style.display = "flex"));
+          elFields.forEach((field) => (field.style.display = "none"));
+        }
+
+        beregnAlt();
+      }
+
+      // Auto-beregn ved ændringer
+      document.addEventListener("input", function (e) {
+        if (
+          activeCars.size > 0 ||
+          document.getElementById("currentBilNavn").value
+        ) {
+          beregnAlt();
+        }
+      });
+
+      function beregnNuvaerendeBil() {
+        const benzinPris = parseFloat(
+          document.getElementById("benzinPris").value
+        );
+        const elPris = parseFloat(document.getElementById("elPris").value);
+        const aarligKoersel = parseFloat(
+          document.getElementById("aarligKoersel").value
+        );
+        const beregningAar = parseFloat(
+          document.getElementById("beregningAar").value
+        );
+
+        const bilNavn = document.getElementById("currentBilNavn").value;
+        const drivmiddelType = document.getElementById(
+          "currentDrivmiddelType"
+        ).value;
+        const forbrug = parseFloat(
+          document.getElementById("currentForbrug").value
+        );
+        const gaeld = parseFloat(document.getElementById("currentGaeld").value);
+        const maanedligYdelse = parseFloat(
+          document.getElementById("currentMaanedligYdelse").value
+        );
+        const salgsvaerdi = parseFloat(
+          document.getElementById("currentSalg").value
+        );
+        const forsikring = parseFloat(
+          document.getElementById("currentForsikring").value
+        );
+        const vaegtafgift = parseFloat(
+          document.getElementById("currentVaegtafgift").value
+        );
+        const vaerksted = parseFloat(
+          document.getElementById("currentVaerksted").value
+        );
+
+        const aarligBraendstof = beregnBraendstof(
+          drivmiddelType,
+          forbrug,
+          aarligKoersel,
+          benzinPris,
+          elPris
+        );
+        const aarligeFaste = forsikring + vaegtafgift + vaerksted;
+        const aarligTotal =
+          maanedligYdelse * 12 + aarligBraendstof + aarligeFaste;
+        const totalOmkostning =
+          aarligTotal * beregningAar - salgsvaerdi + gaeld;
+
+        document.getElementById("currentAarligBraendstof").textContent =
+          Math.round(aarligBraendstof).toLocaleString("da-DK") + " kr";
+        document.getElementById("currentAarligTotal").textContent =
+          Math.round(aarligTotal).toLocaleString("da-DK") + " kr";
+        document.getElementById("currentMaanedligTotal").textContent =
+          Math.round(aarligTotal / 12).toLocaleString("da-DK") + " kr";
+        document.getElementById("currentTotalOmkostning").textContent =
+          Math.round(totalOmkostning).toLocaleString("da-DK") + " kr";
+
+        return {
+          navn: bilNavn || "Min nuværende bil",
+          totalOmkostning: totalOmkostning,
+          aarligTotal: aarligTotal,
+          maanedligYdelse: maanedligYdelse,
+          aarligBraendstof: aarligBraendstof,
+          vurdering: 0,
+          nettoUdbetaling: 0,
+          isCurrent: true,
+        };
+      }
+
+      function beregnBil(carId) {
+        const card = document.getElementById(carId);
+        if (!card) return null;
+
+        // Hent generelle indstillinger
+        const benzinPris = parseFloat(
+          document.getElementById("benzinPris").value
+        );
+        const elPris = parseFloat(document.getElementById("elPris").value);
+        const aarligKoersel = parseFloat(
+          document.getElementById("aarligKoersel").value
+        );
+        const beregningAar = parseFloat(
+          document.getElementById("beregningAar").value
+        );
+        const currentGaeld = parseFloat(
+          document.getElementById("currentGaeld").value
+        );
+        const currentSalg = parseFloat(
+          document.getElementById("currentSalg").value
+        );
+
+        // Hent bil-specifikke data
+        const bilNavn = card.querySelector(".bilNavn").value;
+        const koebsPris = parseFloat(card.querySelector(".koebsPris").value);
+        const ekstraUdstyr = parseFloat(
+          card.querySelector(".ekstraUdstyr").value
+        );
+        const totalKoebsPris = koebsPris + ekstraUdstyr;
+        const drivmiddelType = card.querySelector(".drivmiddelType").value;
+        const forbrug = parseFloat(card.querySelector(".forbrug").value);
+        const forsikring = parseFloat(card.querySelector(".forsikring").value);
+        const vaegtafgift = parseFloat(
+          card.querySelector(".vaegtafgift").value
+        );
+        const vaerksted = parseFloat(card.querySelector(".vaerksted").value);
+        const laanRente = parseFloat(card.querySelector(".laanRente").value);
+        const udbetaling = parseFloat(card.querySelector(".udbetaling").value);
+        const laanePeriode = parseFloat(
+          card.querySelector(".laanePeriode").value
+        );
+        const vurdering = parseFloat(card.querySelector(".vurdering").value);
+        const anbefaletUdbetaling = parseFloat(
+          card.querySelector(".anbefaletUdbetaling").value
+        );
+
+        // Beregn friværdi (salgsværdi - gæld)
+        const frivaerdi = currentSalg - currentGaeld;
+
+        // Beregn manglende udbetaling
+        // Du har brug for anbefalet udbetaling, men du har kun friværdien + din kontante udbetaling
+        const manglendeUdbetaling = Math.max(
+          0,
+          anbefaletUdbetaling - frivaerdi - udbetaling
+        );
+
+        // Opdater friværdi og manglende felter
+        card.querySelector(".frivaerdi").value = Math.round(frivaerdi);
+        card.querySelector(".manglendeUdbetaling").value =
+          Math.round(manglendeUdbetaling);
+
+        // Beregn faktisk udbetaling (inkluder nuværende bil)
+        const nettoUdbetaling = udbetaling + currentGaeld - currentSalg;
+        // Lånebeløb = Købspris - Friværdi - Din udbetaling
+        const laaneBeloeb = totalKoebsPris - frivaerdi - udbetaling;
+
+        // Beregn månedlig ydelse
+        const maanedligYdelse = beregnLaan(
+          laaneBeloeb,
+          laanRente,
+          laanePeriode
+        );
+
+        // Beregn brændstof
+        const aarligBraendstof = beregnBraendstof(
+          drivmiddelType,
+          forbrug,
+          aarligKoersel,
+          benzinPris,
+          elPris
+        );
+
+        // Beregn årlige faste omkostninger
+        const aarligeFaste = forsikring + vaegtafgift + vaerksted;
+
+        // Beregn total årlig omkostning
+        const aarligTotal =
+          maanedligYdelse * 12 + aarligBraendstof + aarligeFaste;
+
+        // Beregn total over hele perioden
+        const totalOmkostning = aarligTotal * beregningAar + nettoUdbetaling;
+
+        // Beregn månedlig total (lån + brændstof + faste omkostninger)
+        const maanedligTotal = aarligTotal / 12;
+
+        // Opdater UI
+        card.querySelector(".laaneBeloeb").textContent =
+          Math.round(laaneBeloeb).toLocaleString("da-DK") + " kr";
+        card.querySelector(".maanedligYdelse").textContent =
+          Math.round(maanedligYdelse).toLocaleString("da-DK") + " kr";
+        card.querySelector(".aarligBraendstof").textContent =
+          Math.round(aarligBraendstof).toLocaleString("da-DK") + " kr";
+        card.querySelector(".aarligeFaste").textContent =
+          Math.round(aarligeFaste).toLocaleString("da-DK") + " kr";
+        card.querySelector(".maanedligTotal").textContent =
+          Math.round(maanedligTotal).toLocaleString("da-DK") + " kr";
+        card.querySelector(".aarligTotal").textContent =
+          Math.round(aarligTotal).toLocaleString("da-DK") + " kr";
+        card.querySelector(".totalOmkostning").textContent =
+          Math.round(totalOmkostning).toLocaleString("da-DK") + " kr";
+
+        return {
+          navn: bilNavn || "Unavngiven bil",
+          totalOmkostning: totalOmkostning,
+          aarligTotal: aarligTotal,
+          maanedligYdelse: maanedligYdelse,
+          aarligBraendstof: aarligBraendstof,
+          vurdering: vurdering,
+          nettoUdbetaling: nettoUdbetaling,
+        };
+      }
+
+      function beregnAlt() {
+        // Beregn nuværende bil
+        const currentData = beregnNuvaerendeBil();
+
+        // Beregn alle sammenlignede biler
+        const allBiler = [currentData];
+
+        activeCars.forEach((carId) => {
+          const bilData = beregnBil(carId);
+          if (bilData && bilData.navn) {
+            allBiler.push(bilData);
+          }
+        });
+
+        // Vis sammenligning
+        if (allBiler.length > 1) {
+          const comparisonSection = document.getElementById("comparison");
+          const comparisonGrid = document.getElementById("comparisonGrid");
+
+          // Find den billigste
+          const billigste = allBiler.reduce((min, bil) =>
+            bil.totalOmkostning < min.totalOmkostning ? bil : min
+          );
+
+          const dyreste = allBiler.reduce((max, bil) =>
+            bil.totalOmkostning > max.totalOmkostning ? bil : max
+          );
+
+          const forskel = dyreste.totalOmkostning - billigste.totalOmkostning;
+
+          // Opbyg sammenligning
+          let comparisonHTML = `
+                    <div class="result-item">
+                        <strong>Billigste option:</strong>
+                        <span>${billigste.navn}</span>
+                    </div>
+                    <div class="result-item">
+                        <strong>Maksimal besparelse:</strong>
+                        <span>${Math.round(forskel).toLocaleString(
+                          "da-DK"
+                        )} kr</span>
+                    </div>
+                `;
+
+          // Tilføj vurderinger for alle biler (undtagen nuværende)
+          allBiler
+            .filter((bil) => !bil.isCurrent && bil.vurdering > 0)
+            .forEach((bil) => {
+              comparisonHTML += `
+                        <div class="result-item">
+                            <strong>${bil.navn} vurdering:</strong>
+                            <span>${bil.vurdering}/10</span>
+                        </div>
+                    `;
+            });
+
+          comparisonGrid.innerHTML = comparisonHTML;
+          comparisonSection.style.display = "block";
+
+          // Fremhæv vinderen
+          document.querySelectorAll(".car-card").forEach((card) => {
+            card.classList.remove("winner");
+          });
+
+          if (!billigste.isCurrent) {
+            activeCars.forEach((carId) => {
+              const card = document.getElementById(carId);
+              const navn = card.querySelector(".bilNavn").value;
+              if (navn === billigste.navn) {
+                card.classList.add("winner");
+              }
+            });
+          } else {
+            document.getElementById("currentCar").classList.add("winner");
+          }
+        }
+      }
+
+      // ===== GEM OG INDLÆS FUNKTIONALITET =====
+
+      const loanPresets = {
+        custom: 5,
+        nykredit: 2.99,
+        laanogspar: 3.2,
+        tesla: 3.35,
+        variabel: 4.0,
+        danske: 5.75,
+        jyske: 5.9,
+      };
+
+      // Funktioner til at kommunikere med PHP API
+      async function hentAlleBiler() {
+        try {
+          const response = await fetch("api.php");
+          const data = await response.json();
+          return data;
+        } catch (error) {
+          console.error("Fejl ved hentning af biler:", error);
+          return [];
+        }
+      }
+
+      async function gemAlleBiler(cars) {
+        try {
+          const response = await fetch("api.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cars),
+          });
+          const result = await response.json();
+          return result.success;
+        } catch (error) {
+          console.error("Fejl ved gemning af biler:", error);
+          return false;
+        }
+      }
+
+      function opdaterLaanRente(selectElement) {
+        const card = selectElement.closest(".car-card");
+        const renteInput = card.querySelector(".laanRente");
+        const laanType = selectElement.value;
+
+        if (laanType !== "custom") {
+          renteInput.value = loanPresets[laanType];
+          beregnAlt();
+        }
+      }
+
+      function hentBilData(carId) {
+        const card = document.getElementById(carId);
+        const drivmiddelType = card.querySelector(".drivmiddelType").value;
+
+        const data = {
+          bilNavn: card.querySelector(".bilNavn").value,
+          koebsPris: card.querySelector(".koebsPris").value,
+          drivmiddelType: drivmiddelType,
+          forbrug: card.querySelector(".forbrug").value,
+          forsikring: card.querySelector(".forsikring").value,
+          vaegtafgift: card.querySelector(".vaegtafgift").value,
+          vaerksted: card.querySelector(".vaerksted").value,
+          ekstraUdstyr: card.querySelector(".ekstraUdstyr").value,
+          laanType: card.querySelector(".laanType").value,
+          laanRente: card.querySelector(".laanRente").value,
+          aaop: card.querySelector(".aaop").value,
+          udbetaling: card.querySelector(".udbetaling").value,
+          laanePeriode: card.querySelector(".laanePeriode").value,
+          vurdering: card.querySelector(".vurdering").value,
+        };
+
+        return data;
+      }
+
+      function indlaadBilData(carId, data) {
+        const card = document.getElementById(carId);
+        if (!card) {
+          // Opret ny bil hvis den ikke findes
+          tilfoejBil();
+          const newCarId = "car" + carCounter;
+          indlaadBilData(newCarId, data);
+          return;
+        }
+
+        card.querySelector(".bilNavn").value = data.bilNavn || "";
+        card.querySelector(".koebsPris").value = data.koebsPris || 0;
+        card.querySelector(".drivmiddelType").value =
+          data.drivmiddelType || "benzin";
+        card.querySelector(".forbrug").value = data.forbrug || 15;
+        card.querySelector(".forsikring").value = data.forsikring || 5000;
+        card.querySelector(".vaegtafgift").value = data.vaegtafgift || 3000;
+        card.querySelector(".vaerksted").value = data.vaerksted || 3000;
+        card.querySelector(".ekstraUdstyr").value = data.ekstraUdstyr || 0;
+        card.querySelector(".laanType").value = data.laanType || "custom";
+        card.querySelector(".laanRente").value = data.laanRente || 5;
+        card.querySelector(".aaop").value = data.aaop || 5;
+        card.querySelector(".udbetaling").value = data.udbetaling || 0;
+        card.querySelector(".laanePeriode").value = data.laanePeriode || 5;
+        card.querySelector(".vurdering").value = data.vurdering || 5;
+
+        // Opdater UI til at vise korrekte felter
+        if (data.drivmiddelType === "el") {
+          const drivmiddelSelect = card.querySelector(".drivmiddelType");
+          opdaterForbrugsFelter(drivmiddelSelect);
+        }
+
+        beregnAlt();
+      }
+
+      async function gemBil(carId) {
+        const data = hentBilData(carId);
+        const bilNavn = data.bilNavn || prompt("Indtast navn for bilen:");
+
+        if (!bilNavn) {
+          alert("Du skal indtaste et navn for at gemme bilen");
+          return;
+        }
+
+        data.bilNavn = bilNavn;
+        data.savedDate = new Date().toISOString();
+        data.type = "car";
+
+        let savedCars = await hentAlleBiler();
+
+        // Fjern eksisterende bil med samme navn
+        savedCars = savedCars.filter((car) => car.bilNavn !== bilNavn);
+
+        savedCars.push(data);
+        const success = await gemAlleBiler(savedCars);
+
+        if (success) {
+          alert("Bil gemt: " + bilNavn);
+          visGemteBiler();
+        } else {
+          alert("Fejl ved gemning af bil");
+        }
+      }
+
+      async function gemNuvaerendeBil() {
+        const bilNavn =
+          document.getElementById("currentBilNavn").value ||
+          prompt("Indtast navn for din nuværende bil:");
+
+        if (!bilNavn) {
+          alert("Du skal indtaste et navn for at gemme bilen");
+          return;
+        }
+
+        const drivmiddelType = document.getElementById(
+          "currentDrivmiddelType"
+        ).value;
+
+        const data = {
+          bilNavn: bilNavn,
+          drivmiddelType: drivmiddelType,
+          forbrug: document.getElementById("currentForbrug").value,
+          gaeld: document.getElementById("currentGaeld").value,
+          maanedligYdelse: document.getElementById("currentMaanedligYdelse")
+            .value,
+          salgsvaerdi: document.getElementById("currentSalg").value,
+          forsikring: document.getElementById("currentForsikring").value,
+          vaegtafgift: document.getElementById("currentVaegtafgift").value,
+          vaerksted: document.getElementById("currentVaerksted").value,
+          savedDate: new Date().toISOString(),
+          type: "current",
+        };
+
+        let savedCars = await hentAlleBiler();
+        savedCars = savedCars.filter((car) => car.bilNavn !== bilNavn);
+        savedCars.push(data);
+        const success = await gemAlleBiler(savedCars);
+
+        if (success) {
+          alert("Nuværende bil gemt: " + bilNavn);
+          visGemteBiler();
+        } else {
+          alert("Fejl ved gemning af bil");
+        }
+      }
+
+      async function visGemteBiler() {
+        const savedCars = await hentAlleBiler();
+        const listContainer = document.getElementById("savedCarsList");
+
+        if (savedCars.length === 0) {
+          listContainer.innerHTML =
+            '<p style="padding: 20px; text-align: center; color: #666;">Ingen gemte biler endnu</p>';
+          listContainer.style.display = "block";
+          return;
+        }
+
+        listContainer.innerHTML = "";
+        listContainer.style.display = "grid";
+
+        savedCars.forEach((car) => {
+          const div = document.createElement("div");
+          div.className = "saved-car-item";
+
+          const date = new Date(car.savedDate).toLocaleDateString("da-DK");
+
+          if (car.type === "current") {
+            div.innerHTML = `
+                        <strong>🚗 ${car.bilNavn}</strong>
+                        <small>Nuværende bil</small>
+                        <small>Gæld: ${parseInt(car.gaeld || 0).toLocaleString(
+                          "da-DK"
+                        )} kr</small>
+                        <small>Værdi: ${parseInt(
+                          car.salgsvaerdi || 0
+                        ).toLocaleString("da-DK")} kr</small>
+                        <small>Gemt: ${date}</small>
+                        <button class="delete-btn" onclick="sletBil('${
+                          car.bilNavn
+                        }')">Slet</button>
+                    `;
+            div.onclick = (e) => {
+              if (e.target.className === "delete-btn") return;
+              document.getElementById("currentBilNavn").value = car.bilNavn;
+              document.getElementById("currentDrivmiddelType").value =
+                car.drivmiddelType || "benzin";
+              document.getElementById("currentForbrug").value =
+                car.forbrug || 15;
+              document.getElementById("currentGaeld").value = car.gaeld || 0;
+              document.getElementById("currentMaanedligYdelse").value =
+                car.maanedligYdelse || 0;
+              document.getElementById("currentSalg").value =
+                car.salgsvaerdi || 0;
+              document.getElementById("currentForsikring").value =
+                car.forsikring || 5000;
+              document.getElementById("currentVaegtafgift").value =
+                car.vaegtafgift || 3000;
+              document.getElementById("currentVaerksted").value =
+                car.vaerksted || 3000;
+
+              // Opdater UI
+              opdaterCurrentForbrugsFelter();
+              beregnAlt();
+              alert("Nuværende bil indlæst: " + car.bilNavn);
+            };
+          } else {
+            div.innerHTML = `
+                        <strong>🚗 ${car.bilNavn}</strong>
+                        <small>${car.drivmiddelType}</small>
+                        <small>${parseInt(car.koebsPris).toLocaleString(
+                          "da-DK"
+                        )} kr</small>
+                        <small>Gemt: ${date}</small>
+                        <div style="display: flex; gap: 5px; margin-top: 5px;">
+                            <button class="delete-btn" style="flex: 1;" onclick="indlaadTilNySlot(event, '${
+                              car.bilNavn
+                            }')">Indlæs</button>
+                        </div>
+                        <button class="delete-btn" onclick="sletBil('${
+                          car.bilNavn
+                        }')">Slet</button>
+                    `;
+          }
+
+          listContainer.appendChild(div);
+        });
+      }
+
+      async function indlaadTilNySlot(event, bilNavn) {
+        event.stopPropagation();
+        const savedCars = await hentAlleBiler();
+        const car = savedCars.find((c) => c.bilNavn === bilNavn);
+
+        if (car && car.type !== "current") {
+          // Find første ledige bil slot eller opret ny
+          let targetCarId = null;
+          activeCars.forEach((carId) => {
+            const card = document.getElementById(carId);
+            const navn = card.querySelector(".bilNavn").value;
+            if (!navn && !targetCarId) {
+              targetCarId = carId;
+            }
+          });
+
+          if (!targetCarId) {
+            tilfoejBil();
+            targetCarId = "car" + carCounter;
+          }
+
+          indlaadBilData(targetCarId, car);
+          alert("Bil indlæst: " + bilNavn);
+        }
+      }
+
+      async function sletBil(bilNavn) {
+        event.stopPropagation();
+        if (!confirm('Er du sikker på at du vil slette "' + bilNavn + '"?'))
+          return;
+
+        let savedCars = await hentAlleBiler();
+        savedCars = savedCars.filter((car) => car.bilNavn !== bilNavn);
+        await gemAlleBiler(savedCars);
+
+        visGemteBiler();
+        alert("Bil slettet: " + bilNavn);
+      }
+
+      // ===== DOWNLOAD & UPLOAD JSON =====
+
+      async function downloadJSON() {
+        const savedCars = await hentAlleBiler();
+
+        if (savedCars.length === 0) {
+          alert("Ingen biler at downloade. Gem først nogle biler!");
+          return;
+        }
+
+        const dataStr = JSON.stringify(savedCars, null, 2);
+        const dataBlob = new Blob([dataStr], { type: "application/json" });
+
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download =
+          "bil-sammenligning-" +
+          new Date().toISOString().split("T")[0] +
+          ".json";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        alert("Biler downloadet til JSON fil!");
+      }
+
+      async function uploadJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+
+            if (!Array.isArray(data)) {
+              alert(
+                "Ugyldig fil format. Filen skal indeholde en liste af biler."
+              );
+              return;
+            }
+
+            await gemAlleBiler(data);
+            visGemteBiler();
+            alert("Biler indlæst fra fil! (" + data.length + " biler)");
+          } catch (error) {
+            alert("Fejl ved læsning af fil: " + error.message);
+          }
+        };
+        reader.readAsText(file);
+
+        // Reset file input
+        event.target.value = "";
+      }
+    </script>
+  </body>
+</html>
